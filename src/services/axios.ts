@@ -9,7 +9,10 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401 && window.location.pathname !== "/login") {
+    const isLoadUserRequest = error.config?.url?.includes('/auth/load-user');
+    if (error.response?.status === 401 && 
+        window.location.pathname !== "/login" && 
+        !isLoadUserRequest) {
       window.location.href = "/login";
     }
     return Promise.reject(error);

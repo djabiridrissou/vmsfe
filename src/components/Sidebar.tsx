@@ -1,42 +1,51 @@
 import React, { useState, useEffect } from 'react';
-import { Button } from 'antd';
+import { Button, notification } from 'antd';
 import {
   DashboardOutlined,
   UserOutlined,
   ShopOutlined,
-  MenuFoldOutlined,
   MenuUnfoldOutlined,
-  CreditCardOutlined,
-  DeliveredProcedureOutlined,
-  OrderedListOutlined,
+  AppstoreOutlined,
+  TeamOutlined,
+  BarChartOutlined,
+  LogoutOutlined
 } from '@ant-design/icons';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { FcSalesPerformance } from "react-icons/fc";
-import { IoPricetag } from "react-icons/io5";
+import { useTranslation } from 'react-i18next';
+import { useLogoutMutation, useLoadUserQuery } from '../services/api';
 
 const Sidebar = () => {
+  const { t } = useTranslation();
   const [collapsed, setCollapsed] = useState(false);
   const [selectedKey, setSelectedKey] = useState('1');
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const [userRole, setUserRole] = useState<string>('');
   const navigate = useNavigate();
   const location = useLocation();
+  const [logout] = useLogoutMutation();
+  const { data: userResponse } = useLoadUserQuery({});
 
-  const userRole = localStorage.getItem('userRole') || 'buyer';
+  useEffect(() => {
+    if (userResponse?.data?.user) {
+      const role = userResponse.data.user.role?.name || userResponse.data.user.role;
+      setUserRole(role);
+      localStorage.setItem('userRole', role);
+      localStorage.setItem('userEmail', userResponse.data.user.email);
+      localStorage.setItem('userId', userResponse.data.user._id || userResponse.data.user.id);
+      localStorage.setItem('companyId', userResponse.data.user.companyId || '');
+    }
+  }, [userResponse]);
   
   useEffect(() => {
     const pathToKey: any = {
       '/admin/home': '1',
-      '/dashboard': '1',
-      '/admin/buyers': '2',
-      '/admin/sellers': '3',
-      '/admin/homologation': '4',
-      '/admin/orders': '5',
-      '/supplier/catalogue': '6',
-      '/seller/sales': '7',
-      '/buyer/home': '8',
-      '/buyer/sales': '9',
-      '/buyer/payments': '10',
-      '/buyer/deliveries': '11',
+      '/admin/companies': '2',
+      '/admin/users': '3',
+      '/admin/analytics': '4',
+      '/receptionist/dashboard': '10',
+      '/receptionist/visit-queue': '11',
+      '/receptionist/walk-in': '12',
+      '/receptionist/company-directory': '13',
     };
 
     const currentKey = pathToKey[location.pathname] || '1';
@@ -48,82 +57,81 @@ const Sidebar = () => {
   };
 
   const getMenuItems = () => {
-    const cleanUserRole = userRole?.trim().replace(/"/g, '').toLowerCase();
-
-    if (cleanUserRole === 'admin') {
+    if (!userRole) {
       return [
         {
           key: '1',
           icon: <DashboardOutlined />,
-          label: 'Dashboard',
+          label: t('nav.dashboard'),
+          path: '/',
+        }
+      ];
+    }
+
+    const cleanUserRole = userRole.trim().replace(/"/g, '');
+
+    if (cleanUserRole === 'SYSTEM_ADMIN') {
+      return [
+        {
+          key: '1',
+          icon: <DashboardOutlined />,
+          label: t('nav.dashboard'),
           path: '/admin/home',
         },
         {
           key: '2',
-          icon: <UserOutlined />,
-          label: 'Vendeurs',
-          path: '/admin/buyers',
+          icon: <AppstoreOutlined />,
+          label: t('nav.companySettings'),
+          path: '/admin/companies',
         },
         {
           key: '3',
-          icon: <ShopOutlined />,
-          label: 'Fournisseurs',
-          path: '/admin/sellers',
+          icon: <TeamOutlined />,
+          label: t('nav.userManagement'),
+          path: '/admin/users',
         },
         {
           key: '4',
-          icon: <IoPricetag />,
-          label: 'Homologation',
-          path: '/admin/homologation',
-        },
-        {
-          key: '5',
-          icon: <DashboardOutlined />,
-          label: 'Commandes',
-          path: '/admin/orders',
-        },
+          icon: <BarChartOutlined />,
+          label: t('nav.analytics'),
+          path: '/admin/analytics',
+        }
       ];
-    } else if (cleanUserRole === 'supplier') {
+    } else if (cleanUserRole === 'RECEPTIONIST') {
       return [
         {
-          key: '6',
-          icon: <ShopOutlined />,
-          label: 'Mon Stock',
-          path: '/supplier/catalogue',
+          key: '10',
+          icon: <DashboardOutlined />,
+          label: t('nav.dashboard'),
+          path: '/receptionist/dashboard',
         },
         {
-          key: '7',
-          icon: <FcSalesPerformance />,
-          label: 'Mes Ventes',
-          path: '/seller/sales',
+          key: '11',
+          icon: <AppstoreOutlined />,
+          label: t('nav.visits'),
+          path: '/receptionist/visit-queue',
         },
+        {
+          key: '12',
+          icon: <TeamOutlined />,
+          label: t('nav.visitors'),
+          path: '/receptionist/walk-in',
+        },
+        {
+          key: '13',
+          icon: <UserOutlined />,
+          label: t('nav.companySettings'),
+          path: '/receptionist/company-directory',
+        }
       ];
-    } else { // buyer
+    } else {
       return [
         {
           key: '8',
           icon: <DashboardOutlined />,
-          label: 'Catalogue',
-          path: '/buyer/home',
-        },
-        {
-          key: '9',
-          icon: <OrderedListOutlined />,
-          label: 'Mes Commandes',
-          path: '/buyer/sales',
-        },
-        {
-          key: '10',
-          icon: <CreditCardOutlined />,
-          label: 'Mes Paiements',
-          path: '/buyer/payments',
-        },
-        {
-          key: '11',
-          icon: <DeliveredProcedureOutlined />,
-          label: 'Mes Livraisons',
-          path: '/buyer/deliveries',
-        },
+          label: t('nav.dashboard'),
+          path: '/employee/home',
+        }
       ];
     }
   };
@@ -131,9 +139,13 @@ const Sidebar = () => {
   const menuItems = getMenuItems();
 
   const handleMenuClick = (item: any) => {
-    setSelectedKey(item.key);
-    if (item.path) {
-      navigate(item.path);
+    if (item.action) {
+      item.action();
+    } else {
+      setSelectedKey(item.key);
+      if (item.path) {
+        navigate(item.path);
+      }
     }
   };
 
@@ -151,7 +163,7 @@ const Sidebar = () => {
       transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
       position: 'relative' as const,
       background: isSelected 
-        ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' 
+        ? 'black' 
         : isHovered 
         ? '#f8fafc' 
         : 'transparent',
@@ -178,6 +190,31 @@ const Sidebar = () => {
     };
   };
 
+  const handleLogout = async () => {
+    try {
+      await logout({}).unwrap();
+      
+      localStorage.removeItem('userEmail');
+      localStorage.removeItem('userId');
+      localStorage.removeItem('userRole');
+      localStorage.removeItem('companyId');
+      
+      notification.success({
+        message: 'Déconnexion réussie',
+        description: 'À bientôt sur VMS !',
+        placement: 'topRight',
+        duration: 1.5,
+      });
+      
+      setTimeout(() => {
+        window.location.href = '/login';
+      }, 500);
+    } catch (error) {
+      console.error('Logout error:', error);
+      window.location.href = '/login';
+    }
+  };
+
   return (
     <div
       style={{
@@ -200,101 +237,9 @@ const Sidebar = () => {
           left: 0,
           width: '4px',
           height: '100%',
-          background: 'linear-gradient(180deg, #10b981 0%, #059669 100%)',
+         background: 'linear-gradient(180deg, #10b981 0%, #059669 100%)',
         }}
       />
-
-      {/* Header */}
-{/*       <div
-        style={{
-          height: '80px',
-          padding: collapsed ? '20px 16px' : '20px 24px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: collapsed ? 'center' : 'space-between',
-          borderBottom: '1px solid #e2e8f0',
-          background: 'rgba(255, 255, 255, 0.8)',
-          backdropFilter: 'blur(10px)',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: collapsed ? 'center' : 'flex-start',
-            width: '100%',
-          }}
-        >
-          <div
-            style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: '12px',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#ffffff',
-              fontSize: '18px',
-              fontWeight: 'bold',
-              marginRight: collapsed ? '0' : '12px',
-              boxShadow: '0 4px 12px rgba(102, 126, 234, 0.3)',
-            }}
-          >
-            {collapsed ? 'A' : 'A'}
-          </div>
-          {!collapsed && (
-            <div>
-              <div
-                style={{
-                  fontSize: '20px',
-                  fontWeight: '700',
-                  color: '#1e293b',
-                  lineHeight: '1.2',
-                }}
-              >
-                Admin Panel
-              </div>
-              <div
-                style={{
-                  fontSize: '12px',
-                  color: '#64748b',
-                  fontWeight: '500',
-                }}
-              >
-                Gestion & Contrôle
-              </div>
-            </div>
-          )}
-        </div>
-
-        {!collapsed && (
-          <Button
-            type="text"
-            icon={<MenuFoldOutlined />}
-            onClick={toggleCollapsed}
-            style={{
-              color: '#64748b',
-              border: '1px solid #e2e8f0',
-              borderRadius: '8px',
-              width: '36px',
-              height: '36px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'all 0.3s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#f1f5f9';
-              e.currentTarget.style.borderColor = '#cbd5e1';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'transparent';
-              e.currentTarget.style.borderColor = '#e2e8f0';
-            }}
-          />
-        )}
-      </div> */}
 
       {/* Expand button for collapsed state */}
       {collapsed && (
@@ -344,7 +289,7 @@ const Sidebar = () => {
             display: collapsed ? 'none' : 'block',
           }}
         >
-          Navigation
+          {t('common.navigation') || 'Navigation'}
         </div>
 
         {menuItems.map((item) => (
@@ -375,7 +320,7 @@ const Sidebar = () => {
               <div
                 style={{
                   position: 'absolute',
-                  right: '8px',
+                  right: '12px',
                   width: '6px',
                   height: '6px',
                   borderRadius: '50%',
@@ -389,42 +334,53 @@ const Sidebar = () => {
         ))}
       </div>
 
-      {/* Footer */}
+      {/* Logout Button */}
       <div
         style={{
-          padding: collapsed ? '16px 12px' : '24px',
+          padding: collapsed ? '12px' : '16px',
           borderTop: '1px solid #e2e8f0',
-          background: 'rgba(248, 250, 252, 0.8)',
+          marginTop: 'auto',
         }}
       >
         <div
           style={{
-            padding: collapsed ? '12px 0' : '16px',
+            display: 'flex',
+            alignItems: 'center',
+            padding: collapsed ? '16px 0' : '16px 24px',
+            margin: collapsed ? '0' : '0',
             borderRadius: '12px',
-            background: 'linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%)',
-            textAlign: 'center',
-            border: '1px solid #e2e8f0',
+            cursor: 'pointer',
+            transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+            background: hoveredKey === 'logout' ? '#fef2f2' : 'transparent',
+            color: '#dc2626',
+            fontWeight: '500',
+            fontSize: '14px',
+            justifyContent: collapsed ? 'center' : 'flex-start',
           }}
+          onClick={handleLogout}
+          onMouseEnter={() => setHoveredKey('logout')}
+          onMouseLeave={() => setHoveredKey(null)}
         >
           <div
             style={{
-              fontSize: collapsed ? '10px' : '12px',
-              color: '#64748b',
-              fontWeight: '500',
+              fontSize: '18px',
+              marginRight: collapsed ? '0' : '12px',
+              color: '#dc2626',
+              transition: 'all 0.3s ease',
             }}
           >
-            {collapsed ? 'v2.1' : 'Version 2.1.0'}
+            <LogoutOutlined />
           </div>
           {!collapsed && (
-            <div
+            <span
               style={{
-                fontSize: '10px',
-                color: '#94a3b8',
-                marginTop: '2px',
+                fontSize: '14px',
+                fontWeight: '500',
+                transition: 'all 0.3s ease',
               }}
             >
-              Dernière mise à jour
-            </div>
+              {t('auth.logout') || 'Déconnexion'}
+            </span>
           )}
         </div>
       </div>

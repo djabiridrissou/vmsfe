@@ -1,31 +1,28 @@
 import React from 'react';
-import Navbar from '../../components/Navbar';
+import LandingNavbar from '../../components/LandingNavbar';
 import Footer from '../../components/Footer';
-import ActorTypesSection from './sections/ActorTypeSection';
-import FeaturesSection from './sections/FeatureSection';
-import ServicesSection from './sections/ServiceSection';
-import HeroSection from './sections/HeroSection';
-import CTASection from './sections/CTASection';
-import CatalogueSection from './sections/CatalogueSection';
-import DomainsSection from './sections/DomainSection';
-import AboutSection from './sections/AboutSection';
+import Hero from '../../components/home/Hero';
+import Features from '../../components/home/Features';
+import HowItWorks from '../../components/home/HowItWorks';
+import Stats from '../../components/home/Stats';
+import CTA from '../../components/home/CTA';
 
 const Home: React.FC = () => {
     return (
         <div className="min-h-screen">
-            <Navbar />
-            <div className="overflow-x-hidden">
-                <HeroSection />
-                <DomainsSection />
-                <AboutSection />
-                {/* <ServicesSection /> */}
-                <CatalogueSection />
-                <ActorTypesSection />
-                <FeaturesSection />
-                {/*  <PaymentMethodsSection /> */}
-                <CTASection />
+            <LandingNavbar />
+            <div className="relative">
+                <div className="sticky top-0 h-screen">
+                    <Hero />
+                </div>
+                <div className="relative z-10">
+                    <Features />
+                    <HowItWorks />
+                    <Stats />
+                    <CTA />
+                    <Footer />
+                </div>
             </div>
-            <Footer />
         </div>
     );
 };

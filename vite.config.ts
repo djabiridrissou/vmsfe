@@ -1,12 +1,18 @@
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import fs from 'fs'
+import path from 'path'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(),],
   server: {
-    port: 2021,
-    open: true
+    port: 7010,
+    host: '0.0.0.0',
+    open: true,
+    https: {
+      key: fs.readFileSync(path.resolve(__dirname, '../ssl/key.pem')),
+      cert: fs.readFileSync(path.resolve(__dirname, '../ssl/cert.pem'))
+    }
   }
 })

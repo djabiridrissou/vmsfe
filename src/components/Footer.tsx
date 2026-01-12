@@ -1,4 +1,4 @@
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone } from "lucide-react";
 import { useState } from "react";
 
 const Footer = () => {
@@ -6,106 +6,99 @@ const Footer = () => {
 
     const handleNewsletterSubmit = () => {
         if (email.trim()) {
-            // Simulation d'inscription newsletter
             console.log("Newsletter subscription:", email);
             setEmail("");
-            alert("Merci pour votre inscription à notre newsletter !");
+            alert("Thank you for subscribing to our newsletter!");
         }
     };
 
     return (
-        <footer className="bg-gray-900 text-white">
+        <footer className="bg-white border-t border-gray-200">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Section principale */}
-                <div className="py-12">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {/* À propos */}
+                <div className="py-16">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
                         <div className="lg:col-span-1">
-                            <div className="flex items-center mb-6">
-                                <div className="w-8 h-8 rounded-lg flex items-center justify-center mr-3">
-                                    <img src="/images/logob.png" alt="" />
+                            <div className="flex items-center gap-3 mb-6">
+                                <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                                    <span className="text-white font-bold text-sm">VM</span>
                                 </div>
-                                <span className="text-xl font-semibold">Terminal d'Échanges</span>
+                                <span className="text-xl font-bold text-black">VMS</span>
                             </div>
-                            <p className="text-gray-300 text-sm leading-relaxed mb-6">
-                                La plateforme de référence pour les échanges commerciaux B2B.
-                                Connectez-vous avec des partenaires de confiance et développez votre activité.
+                            <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                                Modern visitor management system for forward-thinking businesses.
                             </p>
-                            <div className="flex space-x-4">
-                                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-200">
-                                    <Facebook className="h-5 w-5" />
+                            <div className="flex gap-4">
+                                <a href="#" className="w-9 h-9 rounded-lg bg-gray-100 hover:bg-black transition-colors duration-200 flex items-center justify-center group">
+                                    <Twitter className="h-4 w-4 text-gray-600 group-hover:text-white transition-colors" />
                                 </a>
-                                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-200">
-                                    <Twitter className="h-5 w-5" />
+                                <a href="#" className="w-9 h-9 rounded-lg bg-gray-100 hover:bg-black transition-colors duration-200 flex items-center justify-center group">
+                                    <Linkedin className="h-4 w-4 text-gray-600 group-hover:text-white transition-colors" />
                                 </a>
-                                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-200">
-                                    <Instagram className="h-5 w-5" />
+                                <a href="#" className="w-9 h-9 rounded-lg bg-gray-100 hover:bg-black transition-colors duration-200 flex items-center justify-center group">
+                                    <Facebook className="h-4 w-4 text-gray-600 group-hover:text-white transition-colors" />
                                 </a>
-                                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-200">
-                                    <Linkedin className="h-5 w-5" />
+                                <a href="#" className="w-9 h-9 rounded-lg bg-gray-100 hover:bg-black transition-colors duration-200 flex items-center justify-center group">
+                                    <Instagram className="h-4 w-4 text-gray-600 group-hover:text-white transition-colors" />
                                 </a>
                             </div>
                         </div>
 
-                        {/* Solutions */}
                         <div>
-                            {/*   <h3 className="text-white font-semibold mb-6">Solutions</h3> */}
-                            {/*  <ul className="space-y-3">
+                            <h3 className="text-black font-semibold mb-6 text-sm">Product</h3>
+                            <ul className="space-y-3">
                                 <li>
-                                    <a href="/fournisseurs" className="text-gray-300 hover:text-white text-sm transition-colors duration-200">
-                                        Espace Fournisseurs
+                                    <a href="#features" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
+                                        Features
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/distributeurs" className="text-gray-300 hover:text-white text-sm transition-colors duration-200">
-                                        Espace Distributeurs
+                                    <a href="#pricing" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
+                                        Pricing
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/marketplace" className="text-gray-300 hover:text-white text-sm transition-colors duration-200">
-                                        Marketplace
+                                    <a href="#security" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
+                                        Security
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/gestion-stock" className="text-gray-300 hover:text-white text-sm transition-colors duration-200">
-                                        Gestion de Stock
+                                    <a href="#integrations" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
+                                        Integrations
                                     </a>
                                 </li>
-                            </ul> */}
+                            </ul>
                         </div>
 
-                        {/* Support */}
                         <div>
-                            {/*  <h3 className="text-white font-semibold mb-6">Support</h3> */}
-                            {/* <ul className="space-y-3">
+                            <h3 className="text-black font-semibold mb-6 text-sm">Company</h3>
+                            <ul className="space-y-3">
                                 <li>
-                                    <a href="/aide" className="text-gray-300 hover:text-white text-sm transition-colors duration-200">
-                                        Centre d'aide
+                                    <a href="#about" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
+                                        About
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/contact" className="text-gray-300 hover:text-white text-sm transition-colors duration-200">
-                                        Nous contacter
+                                    <a href="#contact" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
+                                        Contact
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/guides" className="text-gray-300 hover:text-white text-sm transition-colors duration-200">
-                                        Guides d'utilisation
+                                    <a href="#careers" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
+                                        Careers
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/api" className="text-gray-300 hover:text-white text-sm transition-colors duration-200">
-                                        Documentation API
+                                    <a href="#blog" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
+                                        Blog
                                     </a>
                                 </li>
-                            </ul> */}
+                            </ul>
                         </div>
 
-                        {/* Newsletter */}
                         <div>
-                            <h3 className="text-white font-semibold mb-6">Restez informé</h3>
-                            <p className="text-gray-300 text-sm mb-4">
-                                Recevez nos dernières actualités et mises à jour.
+                            <h3 className="text-black font-semibold mb-6 text-sm">Stay Updated</h3>
+                            <p className="text-gray-600 text-sm mb-4">
+                                Get the latest updates and news.
                             </p>
                             <div className="space-y-3">
                                 <div className="flex">
@@ -113,51 +106,46 @@ const Footer = () => {
                                         type="email"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
-                                        placeholder="Votre adresse email"
-                                        className="flex-1 px-3 py-2 bg-gray-800 border border-gray-700 rounded-l-md text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        placeholder="Enter your email"
+                                        className="flex-1 px-4 py-2 bg-white border border-gray-200 rounded-l-lg text-black text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
                                     />
                                     <button
                                         onClick={handleNewsletterSubmit}
-                                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-r-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        className="px-4 py-2 bg-black hover:bg-gray-900 text-white text-sm font-medium rounded-r-lg transition-colors duration-200"
                                     >
-                                        S'abonner
+                                        Subscribe
                                     </button>
                                 </div>
                             </div>
 
-                            {/* Contact info */}
                             <div className="mt-6 space-y-2">
-                                <div className="flex items-center text-gray-300 text-sm">
+                                <div className="flex items-center text-gray-600 text-sm">
                                     <Mail className="h-4 w-4 mr-2" />
-                                    <span>terminalechangetg@gmail.com</span>
+                                    <span>contact@vms.com</span>
                                 </div>
-                                <div className="flex items-center text-gray-300 text-sm">
+                                <div className="flex items-center text-gray-600 text-sm">
                                     <Phone className="h-4 w-4 mr-2" />
-                                    <span>+228 22 26 60 93 </span>
+                                    <span>+1 (555) 123-4567</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                {/* Section bas */}
-                <div className="border-t border-gray-800 py-6">
-                    <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-                        <div className="text-gray-400 text-sm">
-                            © {new Date().getFullYear()} Terminal d'Échanges. Tous droits réservés.
+                <div className="border-t border-gray-200 py-8">
+                    <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div className="text-gray-600 text-sm">
+                            © {new Date().getFullYear()} VMS. All rights reserved.
                         </div>
-                        <div className="flex space-x-6">
-                            <a href="/mentions-legales" className="text-gray-400 hover:text-white text-sm transition-colors duration-200">
-                                Mentions légales
+                        <div className="flex gap-6">
+                            <a href="/privacy" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
+                                Privacy
                             </a>
-                            <a href="/confidentialite" className="text-gray-400 hover:text-white text-sm transition-colors duration-200">
-                                Confidentialité
+                            <a href="/terms" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
+                                Terms
                             </a>
-                            <a href="/cookies" className="text-gray-400 hover:text-white text-sm transition-colors duration-200">
+                            <a href="/cookies" className="text-gray-600 hover:text-black text-sm transition-colors duration-200">
                                 Cookies
-                            </a>
-                            <a href="/cgu" className="text-gray-400 hover:text-white text-sm transition-colors duration-200">
-                                CGU
                             </a>
                         </div>
                     </div>

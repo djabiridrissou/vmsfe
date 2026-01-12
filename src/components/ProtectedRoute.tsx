@@ -2,52 +2,44 @@ import { useEffect } from "react";
 import { useNavigate, Navigate } from "react-router-dom";
 import { useLoadUserQuery } from "../services/api";
 import Loading from "./Loading";
+import { NotificationProvider } from "../context/NotificationContext";
+import Cookies from 'js-cookie';
 
 const ProtectedRoute = ({ children, allowedRoles }: { children: React.ReactNode, allowedRoles: string[] }) => {
-  const { data: response, isLoading, error, refetch } = useLoadUserQuery({});
-  const navigate = useNavigate();
+    const { data: response, isLoading, error } = useLoadUserQuery({});
+    const navigate = useNavigate();
+    const user = response?.data?.user;
 
-  useEffect(() => {
-    const currentUserId = localStorage.getItem('userId');
-    const currentUserRole = localStorage.getItem('userRole');
-    
-    if (currentUserId && currentUserRole) {
-      refetch();
+    useEffect(() => {
+        if (!isLoading && user) {
+            const userRole = user.role?.name || user.role;
+            if (!allowedRoles.includes(userRole)) {
+                navigate('/unauthorized');
+            }
+        }
+    }, [isLoading, user, allowedRoles, navigate]);
+
+    if (isLoading) {
+        return <Loading />;
     }
-  }, [refetch]);
 
-  useEffect(() => {
-    const handleStorageChange = () => {
-      refetch();
-    };
-
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
-  }, [refetch]);
-
-  useEffect(() => {
-    if (!isLoading && response?.user) {
-      const userRole = response.user?.role?.name;
-      if (!allowedRoles.includes(userRole)) {
-        navigate('/unauthorized');
-      }
+    if (error || !user) {
+        return <Navigate to="/login" replace />;
     }
-  }, [isLoading, response, allowedRoles, navigate]);
 
-  if (isLoading) {
-    return <Loading />;
-  }
+    const userRole = user.role?.name || user.role;
+    if (!allowedRoles.includes(userRole)) {
+        return <Navigate to="/unauthorized" replace />;
+    }
 
-  if (error || !response?.user) {
-    return <Navigate to="/login" replace />;
-  }
+    const token = Cookies.get('visitor_mgmt_session');
+    const userId = user.id || user._id;
 
-  const userRole = response.user.role.name;
-  if (!allowedRoles.includes(userRole)) {
-    return <Navigate to="/unauthorized" replace />;
-  }
-
-  return <>{children}</>;
+    return (
+        <NotificationProvider token={token} userId={userId}>
+            {children}
+        </NotificationProvider>
+    );
 };
 
 export default ProtectedRoute;
